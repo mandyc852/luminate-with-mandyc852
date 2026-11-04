@@ -6,6 +6,8 @@ import { BookCallButton } from "./home-interactions"
 
 const TIDYCAL_URL = "https://tidycal.com/mandyc852/30-minute-meeting"
 const LINKEDIN_URL = "https://www.linkedin.com/in/mandyc852/"
+// Address of MandyC CPT Academy. Set NEXT_PUBLIC_CPT_ACADEMY_URL in the hosting settings when the Academy goes live; until then the link stays hidden.
+const CPT_ACADEMY_URL = process.env.NEXT_PUBLIC_CPT_ACADEMY_URL
 
 const WORK_LINKS = [
   { label: "IPO Advisory", href: "/ipo" },
@@ -111,6 +113,12 @@ export function SiteHeader({
               </a>
             )}
 
+            {CPT_ACADEMY_URL && (
+              <a href={CPT_ACADEMY_URL} className={linkClasses}>
+                CPT Academy
+              </a>
+            )}
+
             {/* Work With Me — single link when there's one offer, dropdown otherwise */}
             {WORK_LINKS.length === 1 ? (
               <a href={WORK_LINKS[0].href} className={linkClasses}>
@@ -188,6 +196,11 @@ export function SiteHeader({
             {!hideGlobalLinks && (
               <a href="/resources" onClick={() => setMobileOpen(false)} className="block text-base text-slate-600 hover:text-[#1a2a3a] py-1 uppercase tracking-wide">
                 Resources
+              </a>
+            )}
+            {CPT_ACADEMY_URL && (
+              <a href={CPT_ACADEMY_URL} onClick={() => setMobileOpen(false)} className="block text-base text-slate-600 hover:text-[#1a2a3a] py-1 uppercase tracking-wide">
+                CPT Academy
               </a>
             )}
             <div className="w-full border-t border-slate-100 my-1" />

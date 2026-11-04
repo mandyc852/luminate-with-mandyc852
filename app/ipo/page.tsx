@@ -663,6 +663,12 @@ export default function IPOAdvisoryPage() {
                 <a href="/terms" className="hover:text-[#c9a227] transition-colors">Terms &amp; Conditions</a>
                 <span className="text-slate-600">|</span>
                 <a href="/privacy" className="hover:text-[#c9a227] transition-colors">Privacy Policy</a>
+                {process.env.NEXT_PUBLIC_CPT_ACADEMY_URL && (
+                  <>
+                    <span className="text-slate-600">|</span>
+                    <a href={process.env.NEXT_PUBLIC_CPT_ACADEMY_URL} className="hover:text-[#c9a227] transition-colors">CPT Academy</a>
+                  </>
+                )}
               </div>
             </div>
           </div>
