@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // The newsletter is not being run.
+      { source: "/subscribe", destination: "/", permanent: false },
       {
         source: "/readiness",
         destination: "/ipo",

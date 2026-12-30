@@ -133,7 +133,7 @@ function DesktopView({ firstName, setFirstName, email, setEmail, onSubmit, isSub
               className="text-center text-[#1A2A3A]/50 text-xs leading-relaxed"
               style={{ fontFamily: "var(--font-cormorant-garamond), serif" }}
             >
-              Instant access. Occasional insights on capital markets and founder readiness. Unsubscribe anytime.
+              Instant access.
             </p>
           </div>
         </div>
@@ -374,7 +374,7 @@ function MobileView({ firstName, setFirstName, email, setEmail, onSubmit, isSubm
             className="text-center text-[#1A2A3A]/50 text-xs leading-relaxed"
             style={{ fontFamily: "var(--font-cormorant-garamond), serif" }}
           >
-            Instant access. Occasional insights on capital markets and founder readiness. Unsubscribe anytime.
+            Instant access.
           </p>
         </div>
       </div>

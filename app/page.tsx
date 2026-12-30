@@ -3,7 +3,6 @@ import Image from "next/image"
 import { Cormorant_Garamond, Poppins } from "next/font/google"
 import { BookCallButton, FloatingCTA } from "./_components/home-interactions"
 import { SiteHeader } from "./_components/site-header"
-import BeehiivSubscribe from "@/components/BeehiivSubscribe"
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -170,10 +169,6 @@ export default function HomePage() {
                   Free IPO Guide
                 </a>
               </div>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="w-[7px] h-[7px] rounded-full bg-[#c9a227] flex-shrink-0 pulse-dot" />
-                <span className="text-white/60 text-xs font-medium">Accepting 4 new founders this quarter</span>
-              </div>
             </div>
           </div>
         </div>
@@ -183,7 +178,7 @@ export default function HomePage() {
       <section className="bg-gradient-to-r from-[#c9a227] via-[#d4b84a] to-[#c9a227] py-3 px-6">
         <div className="max-w-5xl mx-auto">
           <p className="text-center text-[#1a2a3a] text-sm font-medium tracking-wide">
-            SFC Type 6 Licensed · IPOs, M&amp;As &amp; Restructurings · US$500M+ in Deal Value · <u>Now Accepting Q4 2026</u>
+            SFC Type 6 Licensed · IPOs, M&amp;As &amp; Restructurings · US$500M+ in Deal Value
           </p>
         </div>
       </section>
@@ -338,30 +333,6 @@ export default function HomePage() {
           <p className="text-slate-400 text-xs font-light text-center mt-8 max-w-2xl mx-auto">
             Selected transactions across the engagement history.
           </p>
-        </div>
-      </section>
-
-      {/* NEWSLETTER SUBSCRIBE */}
-      <section className="py-12 md:py-16 px-6 bg-[#1a2a3a]">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl mb-6 font-normal leading-[1.12] !text-white" style={{ textWrap: "balance" }}>
-            The Fortnightly Operator Brief
-          </h2>
-          <p className="text-white/80 font-light leading-relaxed mb-8 max-w-2xl mx-auto">
-            One question, every two weeks.
-            <br />
-            For people who do serious work and want to show up better at it.
-          </p>
-          <div className="w-full md:w-[520px] mx-auto">
-            <BeehiivSubscribe
-              variant="hero"
-              buttonText="Subscribe"
-              utmCampaign="homepage_hero"
-            />
-            <p className="text-slate-400 text-[11px] font-medium tracking-[0.22em] uppercase mt-3 text-center">
-              Free · Fortnightly · Unsubscribe Anytime
-            </p>
-          </div>
         </div>
       </section>
 

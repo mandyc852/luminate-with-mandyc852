@@ -169,7 +169,6 @@ export function BookCallButton({
   const [mounted, setMounted] = useState(false)
   const [firstName, setFirstName] = useState("")
   const [email, setEmail] = useState("")
-  const [consent, setConsent] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => setMounted(true), [])
@@ -185,7 +184,7 @@ export function BookCallButton({
           email,
           firstName: firstName || "",
           sourcePage: "call",
-          sourcePlacement: consent ? "call-email-optin" : "call-no-optin",
+          sourcePlacement: "call-no-optin",
         }),
       })
     } catch {
@@ -244,15 +243,6 @@ export function BookCallButton({
                 required
                 className="w-full px-5 py-3.5 rounded-none border border-slate-300 bg-white text-[#1a2a3a] placeholder-slate-400 focus:outline-none focus:border-[#c9a227] focus:ring-1 focus:ring-[#c9a227]/40 transition-all text-sm"
               />
-              <label className="flex items-start gap-2.5 text-left text-xs text-slate-500 font-light leading-relaxed cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 accent-[#c9a227] w-4 h-4 flex-shrink-0"
-                />
-                <span>I&apos;m happy to receive occasional emails from Mandy. Unsubscribe anytime.</span>
-              </label>
               <button
                 type="submit"
                 disabled={isSubmitting}

@@ -629,10 +629,6 @@ export default function IPOAdvisoryPage() {
           <div className="flex justify-center">
             <PrimaryCTA className="w-full sm:w-[420px]" />
           </div>
-          <p className="text-white/45 text-xs font-medium tracking-[0.22em] uppercase mt-6 text-center flex items-center justify-center gap-2">
-            <span className="w-[7px] h-[7px] rounded-full bg-[#c9a227] flex-shrink-0 pulse-dot" />
-            Accepting 4 new founders this quarter
-          </p>
         </div>
       </section>
 

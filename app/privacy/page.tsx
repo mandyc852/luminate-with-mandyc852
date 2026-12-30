@@ -98,7 +98,6 @@ export default function PrivacyPage() {
                 <ul className="list-disc list-outside space-y-0.5 text-stone-600 text-xs lg:text-sm leading-relaxed mb-3 pl-5">
                   <li>Deliver the free resource you requested</li>
                   <li>Confirm and follow up on calls you book with us</li>
-                  <li>Provide occasional insights on capital markets and building at scale</li>
                   <li>Communicate updates and new offerings</li>
                   <li>Improve our services and user experience</li>
                 </ul>
@@ -109,12 +108,8 @@ export default function PrivacyPage() {
                 <p className="text-stone-600 text-xs lg:text-sm leading-relaxed mb-1.5">When you sign up, you&apos;ll receive:</p>
                 <ul className="list-disc list-outside space-y-0.5 text-stone-600 text-xs lg:text-sm leading-relaxed mb-1.5 pl-5">
                   <li><strong className="text-stone-800">Immediate delivery:</strong> The free resource you requested</li>
-                  <li><strong className="text-stone-800">Occasional emails:</strong> Insights on capital markets and building at scale</li>
                   <li><strong className="text-stone-800">No spam:</strong> We respect your inbox</li>
                 </ul>
-                <p className="text-stone-600 text-xs lg:text-sm leading-relaxed mb-3">
-                  You can unsubscribe at any time by clicking the &quot;unsubscribe&quot; link.
-                </p>
               </section>
 
               <section>
@@ -124,7 +119,7 @@ export default function PrivacyPage() {
                 </p>
                 <p className="text-stone-600 text-xs lg:text-sm leading-relaxed mb-1.5">We may share with:</p>
                 <ul className="list-disc list-outside space-y-0.5 text-stone-600 text-xs lg:text-sm leading-relaxed mb-3 pl-5">
-                  <li><strong className="text-stone-800">Email Service Provider:</strong> To manage our email list</li>
+                  <li><strong className="text-stone-800">Email Service Provider:</strong> To send the emails you ask for</li>
                   <li><strong className="text-stone-800">Analytics Services:</strong> To understand performance</li>
                   <li><strong className="text-stone-800">Legal Requirements:</strong> If required by law</li>
                 </ul>

@@ -7,7 +7,7 @@ import { BookCallButton } from "./home-interactions"
 const TIDYCAL_URL = "https://tidycal.com/mandyc852/30-minute-meeting"
 const LINKEDIN_URL = "https://www.linkedin.com/in/mandyc852/"
 // Address of MandyC CPT Academy. Set NEXT_PUBLIC_CPT_ACADEMY_URL in the hosting settings when the Academy goes live; until then the link stays hidden.
-const CPT_ACADEMY_URL = process.env.NEXT_PUBLIC_CPT_ACADEMY_URL
+const CPT_ACADEMY_URL = process.env.NEXT_PUBLIC_CPT_ACADEMY_URL || "https://www.luminacptacademy.com"
 
 const WORK_LINKS = [
   { label: "IPO Advisory", href: "/ipo" },
@@ -203,7 +203,6 @@ export function SiteHeader({
                 CPT Academy
               </a>
             )}
-            <div className="w-full border-t border-slate-100 my-1" />
             {WORK_LINKS.length === 1 ? (
               <a href={WORK_LINKS[0].href} onClick={() => setMobileOpen(false)} className="block text-base text-slate-600 hover:text-[#1a2a3a] py-1 uppercase tracking-wide">
                 {WORK_LINKS[0].label}
@@ -220,13 +219,13 @@ export function SiteHeader({
             )}
             <div className="w-full border-t border-slate-100 my-1" />
             <SocialIcons className="justify-center" />
-            <div className="w-full max-w-xs flex flex-col gap-3">
+            <div className="w-full flex flex-col gap-3">
               {bookHref ? (
                 <a href={bookHref} {...(bookHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={() => setMobileOpen(false)} className={`block text-center w-full ${bookClasses}`}>
                   {bookLabel}
                 </a>
               ) : (
-                <BookCallButton className={`w-full ${bookClasses}`} />
+                <BookCallButton className={`w-full !py-4 ${bookClasses}`} />
               )}
             </div>
           </nav>
