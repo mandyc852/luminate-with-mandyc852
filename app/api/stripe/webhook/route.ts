@@ -11,7 +11,6 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
-const TIDYCAL_URL = "https://tidycal.com/mandyc852/30-minute-meeting"
 const ADMIN_EMAIL = "mandy@lumina-consults.com"
 
 export async function POST(request: NextRequest) {
@@ -37,6 +36,10 @@ export async function POST(request: NextRequest) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session
 
+    // Lumina CPT Academy takes payments on the same Stripe account. Its checkouts carry the learner's
+    // user_id: they are not IPO Path bookings, so nothing is recorded or emailed here.
+    if (session.metadata?.user_id) return NextResponse.json({ received: true })
+
     const email = session.customer_details?.email ?? session.customer_email
     const name = session.customer_details?.name ?? ""
     const amount = session.amount_total ? session.amount_total / 100 : 0
@@ -56,56 +59,8 @@ export async function POST(request: NextRequest) {
       console.error("Supabase insert error:", dbErr)
     }
 
-    // 2. Send buyer welcome email
-    if (email && process.env.RESEND_API_KEY) {
-      const firstName = name.split(" ")[0] || ""
-      const greeting = firstName ? `Hi ${firstName},` : "Hi there,"
-
-      try {
-        await getResend().emails.send({
-          from: "Mandy Cheung <hey@mandyc.me>",
-          replyTo: "hey@mandyc852.com",
-          to: email,
-          subject: "Your IPO Path Assessment — next steps",
-          html: `
-            <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 40px 20px; color: #1a2a3a;">
-              <p style="font-size: 16px; line-height: 1.6;">${greeting}</p>
-
-              <p style="font-size: 16px; line-height: 1.6;">
-                Thank you for booking The IPO Path Assessment. Here's everything you need to get started.
-              </p>
-
-              <h2 style="font-size: 18px; margin: 28px 0 12px; color: #1a2a3a;">What happens next</h2>
-              <p style="font-size: 16px; line-height: 1.6;">
-                I'll email you within one business day with a short intake list &mdash; financials, cap table, structure chart, and a note on what you think the deal is. Send those over and we'll book your 90-minute working call. Your Listing Path Memo follows within 14 days of that call.
-              </p>
-              <p style="margin: 16px 0;">
-                <a href="${TIDYCAL_URL}" style="display: inline-block; border: 1px solid #c9a227; color: #1a2a3a; padding: 12px 28px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.05em;">
-                  Book the Call &rarr;
-                </a>
-              </p>
-              <p style="font-size: 15px; line-height: 1.8; color: #3d4f5f;">
-                After the memo is delivered you also have two 30-minute follow-up calls and direct email access for 30 days.
-              </p>
-
-              <p style="font-size: 16px; line-height: 1.6; margin-top: 28px;">
-                If you have any questions before the intake, just reply to this email.
-              </p>
-
-              <p style="font-size: 16px; line-height: 1.6; margin-top: 32px;">Mandy</p>
-
-              <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 32px 0;" />
-              <p style="font-size: 13px; color: #888; line-height: 1.5;">
-                Mandy Cheung · <a href="https://mandyc.me" style="color: #888;">mandyc.me</a>
-              </p>
-            </div>
-          `,
-        })
-      } catch (emailErr) {
-        console.error("Buyer welcome email error:", emailErr)
-      }
-
-      // 3. Alert email to Mandy
+    // 2. Alert email to Mandy. No email goes to the buyer.
+    if (process.env.RESEND_API_KEY) {
       try {
         await getResend().emails.send({
           from: "MandyC. Site <hey@mandyc.me>",
@@ -120,9 +75,6 @@ export async function POST(request: NextRequest) {
                 <tr><td style="padding-right: 16px; font-weight: 600;">Amount</td><td>${currency} ${amount.toLocaleString()}</td></tr>
                 <tr><td style="padding-right: 16px; font-weight: 600;">Stripe session</td><td style="font-size: 12px; color: #888;">${session.id}</td></tr>
               </table>
-              <p style="font-size: 14px; color: #888; margin-top: 24px;">
-                Buyer has received the welcome email with next steps and the booking link.
-              </p>
             </div>
           `,
         })
